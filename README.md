@@ -1,6 +1,23 @@
-# Web Tracker
+<div align="center">
+  <a href="https://web-tracker-seven.vercel.app/"><img src=".github/readme-banner.svg" alt="Sitefolio / Web Tracker project preview" width="900"></a>
 
-A private, GitHub-powered workspace for keeping personal software projects organized. Web Tracker brings repository details, milestone progress, deployment links, and encrypted project credentials into one straightforward dashboard.
+# Sitefolio / Web Tracker
+
+**Your repositories, milestones and deployment links in one place.**
+
+[![Open live site](https://img.shields.io/badge/Open%20live%20site-87B5A6?style=for-the-badge&logo=vercel&logoColor=121212)](https://web-tracker-seven.vercel.app/)
+
+</div>
+
+Private project tracker with GitHub import, Markdown milestone sync, deployment links and encrypted credentials.
+
+## At a glance
+
+| Explore | What it does |
+| --- | --- |
+| **Import** | Start with a GitHub repository URL. |
+| **Track** | Sync progress from Markdown milestone checkboxes. |
+| **Organize** | Keep deployment links and encrypted project credentials together. |
 
 ## What it does
 
