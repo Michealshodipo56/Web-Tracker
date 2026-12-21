@@ -35,6 +35,18 @@ roughly 14 days on disk; its most recent successful dump may be older than
 the stopped VM. Neither the source paths nor a volume-backup status prove
 the files exist or are usable.
 
+In the source tenancy's Console, open **Storage → Block Storage → Boot
+Volumes** and verify the old backend volume's name, availability domain,
+size, and state. Check **Boot Volume Backups** for the full recovery
+backup and confirm it is available. Check **Limits, Quotas and Usage →
+Block Volume** in that domain: count the preserved volume, a helper's boot
+disk, and any restored copy before provisioning. For example, preserving a
+100 GB source, adding a default 50 GB helper disk, and restoring a second
+100 GB copy would total 250 GB before other disks. A 200 GB quota cannot fit
+that layout. If no room exists for a copy, stop rather than delete anything.
+Use the original for a confirmed read-only attachment only after the owner
+explicitly approves that source volume and the helper's identity is verified.
+
 1. Prefer a verified independent dump and separately backed-up vault key, if
    available. Otherwise preserve both the source boot disk and its full
    volume backup. Use a restored copy for inspection when possible. In OCI,
@@ -94,8 +106,12 @@ Recover/restore the original PostgreSQL data and existing `VAULT_KEY` via
 your secret manager. Do not generate a replacement key for real vault data:
 a different key cannot decrypt the old entries. Back up the database, apply
 the additive schema on the intended database, and configure the production
-origin and private secrets in Vercel. Verify existing projects and encrypted
-entries before changing the live route. Keep the previous deployment for
+origin and private secrets in Vercel. Use the production-equivalent preview to verify an unauthenticated session is
+rejected, cross-origin writes fail, and authorized sign-in, expected existing
+project counts, and one existing vault decryption succeed without printing its
+value. Probe a temporary write/read/delete with fixture data only. No DNS or
+production routing change until these checks pass and the owner approves the
+migration window. A new empty database or a health check alone is not recovery. Keep the previous deployment for
 rollback. Do not run an Oracle and fallback migration against independent
 writable copies at the same time.
 
