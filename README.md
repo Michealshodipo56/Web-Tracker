@@ -60,16 +60,11 @@ The milestone file stays in GitHub; Web Tracker reads it rather than modifying y
 | Database | PostgreSQL |
 | Encryption | AES-256-GCM |
 | Repository integration | GitHub REST API |
-| Hosting | Vercel frontend, Oracle Cloud backend |
+| Hosting | Vercel fallback; standalone Oracle supported |
 
 ## Deployment
 
-The frontend can run on Vercel, while the API and PostgreSQL run on Oracle Cloud.
-
-- `vercel.json` forwards `/api/*` to the configured Oracle HTTPS API. Update its destination if the backend hostname changes.
-- Set `APP_ORIGIN` to the approved Oracle website origin and `FRONTEND_ORIGIN` to the exact Vercel frontend origin.
-- Keep the API behind HTTPS and its Node listener bound to localhost.
-- Store credentials in a protected environment file or secret manager, **never in Git**.
+This fallback serves the Vite frontend and Express API together on Vercel with an external PostgreSQL database. See the [Vercel fallback runbook](ops/VERCEL-FALLBACK.md) for preview tests and data recovery before cutover. The standalone Oracle service still supports periodic sync; the Vercel fallback uses manual sync instead.
 
 See [Oracle deployment guidance](ops/ORACLE.md) and [server documentation](server/README.md) for additional operational details.
 
